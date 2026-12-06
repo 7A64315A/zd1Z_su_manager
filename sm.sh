@@ -27,7 +27,7 @@ elif [ "$(id -u)" -eq 2000 ]; then
 	echo "          Very close to root"
 else
 	echo "                   NoRoot!"
-	echo "        Press 's' to open your manager"
+	echo "      Press 's' to open zd1Z_su_manager Repo"
 fi
 
 echo ""
@@ -50,6 +50,7 @@ test -n "$android"  && echo "Android version: $android" || echo "Android version
 test -n "$sdk"  && echo "Android SDK: $sdk" || echo "Android SDK: Unknown"
 
 echo "[-.] Exit"
+echo "[-s] To open zd1Z_su_manager Repo"
 Reboot(){
     i=0
     while true; do
@@ -85,6 +86,7 @@ case "$k" in
             Reboot 
         fi
         ;;
+    "s") am start -a android.intent.action.VIEW -d "https://github.com/7A64315A/zd1Z_su_manager" >/dev/null 2>&1 ;;
     *) : ;;
 esac
 done
